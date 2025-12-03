@@ -16,22 +16,37 @@ mvn clean package
 - `BUILD SUCCESS`
 - File created: `target/calculator-webapp.war`
 
-### Step 3: Initialize Git
+### Step 3: Run the Application
+```powershell
+mvn jetty:run
+```
+
+**Expected Output:**
+- `Started Jetty Server`
+- Server running on port 9090
+
+**Access the Calculator:**
+- Open browser: **http://localhost:9090/calculator**
+
+**To Stop Server:**
+- Press `Ctrl+C` in the terminal
+
+### Step 4: Initialize Git
 ```powershell
 git init
 ```
 
-### Step 4: Stage All Files
+### Step 5: Stage All Files
 ```powershell
 git add .
 ```
 
-### Step 5: Commit
+### Step 6: Commit
 ```powershell
 git commit -m "Initial commit: Maven Calculator Web Application"
 ```
 
-### Step 6: Push to GitHub
+### Step 7: Push to GitHub
 ```powershell
 git branch -M main
 git remote add origin https://github.com/YourUsername/calculator-webapp.git
@@ -40,15 +55,56 @@ git push -u origin main
 
 ---
 
+## How to Run the Application
+
+### Method 1: Using Jetty Maven Plugin (Recommended)
+
+1. **Navigate to project directory:**
+   ```powershell
+   cd "C:\Users\nagas\Desktop\SE Exam\calculator-webapp"
+   ```
+
+2. **Build and run:**
+   ```powershell
+   mvn clean package
+   mvn jetty:run
+   ```
+
+3. **Open browser:**
+   - URL: **http://localhost:9090/calculator**
+
+4. **Stop server:**
+   - Press `Ctrl+C` in terminal
+
+### Method 2: Deploy to Tomcat
+
+1. **Build WAR file:**
+   ```powershell
+   mvn clean package
+   ```
+
+2. **Copy WAR to Tomcat:**
+   ```powershell
+   copy target\calculator-webapp.war C:\path\to\tomcat\webapps\
+   ```
+
+3. **Start Tomcat:**
+   - Run `startup.bat` in Tomcat's `bin/` folder
+
+4. **Access application:**
+   - URL: **http://localhost:8080/calculator-webapp**
+
+---
+
 ## Project Features
 
 ✅ **Maven Web Application** (packaging: war)
-✅ **Modern Calculator UI** with gradient design
-✅ **Servlet Backend** for calculations
+✅ **Minimal CSS Design** with plain background
+✅ **Pure JavaScript** - Client-side calculations
 ✅ **HTML/CSS/JavaScript** frontend
 ✅ **Responsive Design**
-✅ **Calculation History**
 ✅ **Keyboard Support**
+✅ **No History Feature** (simplified)
 
 ---
 
@@ -110,6 +166,12 @@ ls target\calculator-webapp.war
 mvn clean compile
 ```
 
+### Test the application:
+```powershell
+mvn jetty:run
+```
+Then open: **http://localhost:9090/calculator**
+
 ### Check Git status:
 ```powershell
 git status
@@ -157,7 +219,12 @@ git log
 
 **Q: How to deploy a WAR file?**
 - Copy to Tomcat's `webapps/` folder
-- Or use Maven plugin: `mvn tomcat7:run`
+- Or use Maven plugin: `mvn jetty:run`
+
+**Q: How to run the calculator web application?**
+1. Build: `mvn clean package`
+2. Run: `mvn jetty:run`
+3. Access: **http://localhost:9090/calculator**
 
 ---
 
@@ -183,10 +250,10 @@ mvn compile
 
 - **Operations**: +, -, ×, ÷, √, ^, %
 - **Display**: Real-time calculation display
-- **History**: Last 10 calculations tracked
 - **Keyboard**: Full keyboard support
-- **UI**: Purple gradient with animations
+- **UI**: Minimal design with plain background
 - **Responsive**: Works on mobile and desktop
+- **Pure JavaScript**: Client-side calculations (no servlet calls needed)
 
 ---
 
@@ -205,4 +272,15 @@ mvn compile
 
 **Project Location**: `C:\Users\nagas\Desktop\SE Exam\calculator-webapp`
 **WAR File**: `target/calculator-webapp.war`
-**Access (if deployed)**: `http://localhost:8080/calculator-webapp`
+
+## Running Instructions
+
+**Quick Run:**
+```powershell
+cd "C:\Users\nagas\Desktop\SE Exam\calculator-webapp"
+mvn jetty:run
+```
+
+**Access**: **http://localhost:9090/calculator**
+
+**Stop**: Press `Ctrl+C`
